@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Lampblack</title>
+<meta name="description" content="The privacy policy for the Lampblack mobile game. Nothing is transmitted; everything recorded stays on the device.">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<!--
+  Self-contained on purpose. No stylesheet, no script, no font file, no image,
+  no analytics, no CDN: this page makes zero network requests beyond the one
+  that fetched it. A privacy policy that phones somewhere to render itself is
+  an argument against its own text, and the in-game link opens this on a phone
+  that may be on a bad connection.
+
+  TYPEFACE. The game's UI face is IBM Plex Sans (OFL), vendored in the project
+  at Assets/Fonts/. It is deliberately NOT embedded here. A .ttf or .woff2 is
+  a few hundred KB the reader must download before the first word appears, on
+  a page whole point is to be read once, quickly, possibly on mobile data. The
+  stack below asks for IBM Plex Sans by name — anyone who has it installed
+  gets the exact game face for free — and otherwise falls through to the
+  platform UI faces, which is what IBM Plex is a sibling of anyway. The page
+  is set in whatever is already on the device, and it renders instantly.
+-->
+<style>
+  /* ---- Palette -------------------------------------------------------
+     Taken from the game's own UI constants (Assets/Scripts/UI/UIManager.cs):
+     card #10152B, rest fill #141A2E, edge #2A3552, display silver #D8DEF0,
+     ramp cyan #4ADEDE / mid #2B8FA8, seal gold #E8C558. The bench is
+     near-black anodised; the type is machined grey; nothing is decorative. */
+  :root {
+    color-scheme: dark;
+    --bench:      #070A12;
+    --panel:      #10152B;
+    --panel-2:    #141A2E;
+    --edge:       #2A3552;
+    --edge-soft:  #1C2440;
+    --ink:        #D8DEF0;
+    --ink-dim:    #99A6D1;
+    --ink-faint:  #6E7CA6;
+    --accent:     #4ADEDE;
+    --accent-mid: #2B8FA8;
+    --flag:       #E8C558;
+    --flag-ink:   #1A1405;
+    --flag-edge:  #8A7429;
+  }
+  @media (prefers-color-scheme: light) {
+    /* The same instrument under bench lights. Contrast is checked in both:
+       a policy nobody can read in their own theme is a bad policy page. */
+    :root {
+      color-scheme: light;
+      --bench:      #F2F3F7;
+      --panel:      #FFFFFF;
+      --panel-2:    #E9ECF3;
+      --edge:       #C3C9D8;
+      --edge-soft:  #D9DEE9;
+      --ink:        #1A2036;
+      --ink-dim:    #4A5470;
+      --ink-faint:  #6B748E;
+      --accent:     #10707F;
+      --accent-mid: #10707F;
+      --flag:       #FFDE7A;
+      --flag-ink:   #3B2C00;
+      --flag-edge:  #8A6A0A;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bench);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", ui-sans-serif, -apple-system,
+                 BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+                 Arial, "Noto Sans", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .sheet {
+    max-width: 40rem;      /* ~72 characters: a generous, readable measure */
+    margin: 0 auto;
+    padding: 2rem 1.25rem 5rem;
+  }
+  @media (min-width: 40rem) {
+    .sheet { padding: 3.5rem 2rem 7rem; }
+  }
+
+  /* ---- Owner placeholders --------------------------------------------
+     These must be impossible to publish by accident. They are flagged in
+     the document flow, in the colour the game reserves for money and for
+     things that cost something, and they are announced again in the bar at
+     the top of the page. Do not restyle them into something tasteful. */
+  .owner {
+    display: inline-block;
+    background: var(--flag);
+    color: var(--flag-ink);
+    border: 1px solid var(--flag-edge);
+    border-radius: 2px;
+    padding: 0.05em 0.4em;
+    margin: 0.1em 0;
+    font-weight: 600;
+    font-size: 0.92em;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+  .owner::before {
+    content: "FILL IN \00a0·\00a0 ";
+    font-size: 0.82em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+  }
+
+  .todo {
+    background: var(--panel);
+    border: 1px solid var(--flag-edge);
+    border-left: 4px solid var(--flag);
+    border-radius: 3px;
+    padding: 1rem 1.1rem;
+    margin: 0 0 2.75rem;
+  }
+  .todo h2 {
+    margin: 0 0 0.5rem;
+    border-top: 0;
+    padding-top: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--flag);
+  }
+  @media (prefers-color-scheme: light) {
+    .todo h2 { color: var(--flag-ink); }
+  }
+  .todo p { margin: 0 0 0.6rem; color: var(--ink-dim); font-size: 0.95rem; }
+  .todo ol { margin: 0; padding-left: 1.35rem; color: var(--ink-dim); font-size: 0.95rem; }
+  .todo li { margin: 0.2rem 0; }
+  .todo strong { color: var(--ink); }
+
+  /* ---- Masthead ------------------------------------------------------ */
+  .mast { margin: 0 0 2rem; }
+  .mast .mark {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    margin: 0 0 0.6rem;
+  }
+  h1 {
+    font-size: 1.85rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 1rem;
+    color: var(--ink);
+  }
+  @media (min-width: 40rem) { h1 { font-size: 2.2rem; } }
+
+  .meta {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--edge-soft);
+    border-bottom: 1px solid var(--edge-soft);
+    padding: 0.9rem 0;
+    font-size: 0.95rem;
+  }
+  .meta div { margin: 0.3rem 0; }
+  .meta dt {
+    display: inline;
+    color: var(--ink-faint);
+    font-weight: 400;
+  }
+  .meta dt::after { content: " "; }
+  .meta dd { display: inline; margin: 0; color: var(--ink); }
+
+  /* ---- Plain-language summary ---------------------------------------- */
+  .summary {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    padding: 1.25rem 1.2rem;
+    margin: 2rem 0 3rem;
+  }
+  @media (min-width: 40rem) { .summary { padding: 1.6rem 1.75rem; } }
+  .summary h2 {
+    margin: 0 0 0.7rem;
+    border-top: 0;
+    padding-top: 0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .summary p { margin: 0 0 0.85rem; font-size: 1.02rem; }
+  .summary p:last-child { margin-bottom: 0; }
+
+  /* ---- Body ---------------------------------------------------------- */
+  h2 {
+    font-size: 1.22rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    margin: 2.75rem 0 0.85rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--edge-soft);
+    color: var(--ink);
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1.75rem 0 0.6rem;
+    color: var(--ink);
+  }
+  p { margin: 0 0 1.1rem; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  li { margin: 0.45rem 0; }
+  li::marker { color: var(--ink-faint); }
+  strong { font-weight: 600; color: var(--ink); }
+  em { font-style: italic; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+                 "Liberation Mono", monospace;
+    font-size: 0.88em;
+    background: var(--panel-2);
+    border: 1px solid var(--edge-soft);
+    border-radius: 2px;
+    padding: 0.08em 0.34em;
+    color: var(--ink-dim);
+    word-break: break-word;
+  }
+
+  .control {
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .contact-block {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    padding: 1.1rem 1.2rem;
+    margin: 0 0 1.1rem;
+  }
+  .contact-block p { margin: 0.35rem 0; }
+
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--edge-soft);
+    color: var(--ink-faint);
+    font-size: 0.86rem;
+  }
+  footer p { margin: 0.35rem 0; }
+
+  /* Long words (URLs, identifiers) must never push the page sideways on a
+     360px phone. */
+  h1, h2, h3, p, li { overflow-wrap: break-word; }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <!-- ============================================================
+       DELETE THIS BLOCK once every FILL IN below has been replaced.
+       It is here so that publishing an unfinished policy is a thing
+       you have to do on purpose rather than by accident.
+       ============================================================ -->
+  <section class="todo" id="before-publishing">
+    <h2>Not ready to publish</h2>
+    <p>This page still contains <strong>four</strong> unfilled fields. Every one
+      is marked <span class="owner">like this</span> in the text below. Fill them
+      in, then delete this box.</p>
+    <ol>
+      <li><strong>Effective date</strong> — the date this policy takes effect
+        (<code>YYYY-MM-DD</code>). One occurrence, in the header.</li>
+      <li><strong>Developer or seller name</strong> — exactly as it will appear
+        on the App Store and Google Play. Three occurrences.</li>
+      <li><strong>Contact email</strong> — for privacy enquiries; it will be
+        public. Four occurrences.</li>
+      <li><strong>Postal address</strong> — required for the EU trader
+        declaration. One occurrence, in Contact.</li>
+    </ol>
+  </section>
+
+  <header class="mast">
+    <p class="mark">Lampblack</p>
+    <h1>Privacy Policy</h1>
+    <dl class="meta">
+      <div><dt>Effective</dt><dd><span class="owner">effective date — YYYY-MM-DD</span></dd></div>
+      <div><dt>Applies to</dt><dd>the Lampblack mobile game for iOS and Android.</dd></div>
+      <div><dt>Published by</dt><dd><span class="owner">developer or seller name</span></dd></div>
+      <div><dt>Contact</dt><dd><span class="owner">contact email</span></dd></div>
+    </dl>
+  </header>
+
+  <!-- Plain-language summary. It is a summary, not a softening: it names the
+       fact that recording is on by default and that switching it off does not
+       erase what is already written, because those are the two things a
+       reader would be annoyed to discover afterwards. -->
+  <section class="summary" aria-labelledby="summary-h">
+    <h2 id="summary-h">In plain language</h2>
+    <p>Lampblack does not send your information anywhere — no account, no
+      analytics service, no advertising, no third party of any kind. Everything
+      it records is written to a file on your own device and stays there.</p>
+    <p>It does record how you play: which levels you open and solve, how long you
+      take, when you use a hint, and when you buy or restore something. That
+      recording is <strong>on by default</strong>, tied only to a random
+      identifier that is not derived from you or your device.</p>
+    <p>You can switch it off and delete what has been written, at any time, at
+      <span class="control">Rules → Data</span> inside the game. Those are two
+      separate controls: switching recording off does not erase what was already
+      recorded, so if you want both, use both.</p>
+  </section>
+
+  <!-- ================================================================
+       The policy itself, verbatim from §1 of Tools/design/STORE_LISTING.md,
+       which was written against the code (Telemetry.cs, IAPManager.cs,
+       LiveStoreBackend.cs, HintWallet.cs, RestorePurchasesUI.cs,
+       UnityConnectSettings.asset) rather than from a template. Do not
+       paraphrase it here. If it needs to change, it needs to change there,
+       in the same change as the code that made it wrong.
+       ================================================================ -->
+
+  <h2>The short version</h2>
+
+  <p>Lampblack does not send your information anywhere. Everything it records
+    stays on your device. There is no account, no login, no advertising, no
+    analytics service, and no third party receiving anything about you. If you
+    delete the app, everything it stored is gone with it.</p>
+
+  <p>You can also turn the recording off and delete what has been stored, from
+    inside the game, at any time: <strong class="control">Rules → Data</strong>.</p>
+
+  <h2>What the game stores, and where</h2>
+
+  <p>All of the following is written to the app's own private storage on your
+    device. None of it is transmitted.</p>
+
+  <p><strong>1. Your progress.</strong> Which levels you have solved; which of
+    those you solved without using a hint; how many hint tokens you have spent on
+    a level that is not yet solved; which solution pieces have been revealed on
+    it; which packs you own; your hint token balance; and a few flags recording
+    which explanatory screens you have already seen.</p>
+
+  <p><strong>2. A gameplay log.</strong> If recording is on — it is on by
+    default — the game appends a line to a local log file each time one of these
+    happens:</p>
+
+  <ul>
+    <li>a play session starts;</li>
+    <li>you open a level (which pack, which level, whether you had already solved
+      it);</li>
+    <li>you solve a level (how many hints you used, whether the solve was
+      hint-free, whether it was your first solve, and how many seconds it
+      took);</li>
+    <li>you leave the screen that follows a solve (how long you stayed, and which
+      control you left by);</li>
+    <li>you leave a level without solving it (how long you stayed, whether you
+      moved any piece at all, how many hints you had used);</li>
+    <li>you spend a hint token (which of the two answers it bought — a revealed
+      piece, or the pieces that do not belong — how many tokens are left, and
+      whether it cost you the hint-free mark);</li>
+    <li>you open, complete, cancel or abandon a purchase, or tap Restore
+      Purchases (which product, whether it is a pack or a hint bundle, and the
+      outcome — and, for a restore, how many purchases the store found and how
+      many packs were unlocked on this device as a result);</li>
+    <li>you turn this recording off.</li>
+  </ul>
+
+  <p>Each line also carries the time in UTC, the install identifier and session
+    identifier described below, and a counter.</p>
+
+  <p><strong>3. Purchase bookkeeping.</strong> When a purchase completes, the
+    store gives the app a transaction identifier. The app keeps the most recent
+    32 of those on the device, paired with the product identifier, so that the
+    same purchase is never granted twice. That is the only purchase information
+    the app itself keeps.</p>
+
+  <h2>The only identifier</h2>
+
+  <p>There is exactly one. The first time the game runs it generates a random
+    identifier — a GUID, not derived from anything about you or your device — and
+    stores it on the device. A second, shorter random identifier is generated
+    fresh each time the app launches, to group one session's events together.</p>
+
+  <p>Deleting the log deletes that identifier too. The game immediately generates
+    a new random one, a new session identifier and a new event counter, so
+    nothing written after a deletion can be joined back to anything written
+    before it.</p>
+
+  <p>The game does <strong>not</strong> use or store: your name, an email
+    address, an account, a password, a device identifier, an advertising
+    identifier (IDFA or Android Advertising ID), your IP address, your location,
+    your contacts, your photos, your microphone or camera, or anything you type.
+    It asks for no operating-system permissions beyond those the platform grants
+    automatically.</p>
+
+  <h2>Why any of this is recorded</h2>
+
+  <p>To find out where the puzzles are too hard, where players stop, and whether
+    hints help. That is the whole purpose. It is not used to build a profile, to
+    target advertising, or to identify you, and it is not capable of being used
+    that way, because it never leaves your device and contains nothing that
+    points at a person.</p>
+
+  <h2>Who it is shared with</h2>
+
+  <p><strong>Nobody.</strong> There is no analytics provider, no advertising
+    network, no attribution or measurement partner, no crash-reporting service
+    and no social-network integration in this app. The developer has no means of
+    receiving the log remotely.</p>
+
+  <p>To be exact about one thing: the game is built with the Unity engine and
+    uses Unity's In-App Purchasing package to talk to Apple's and Google's
+    stores. Unity's own analytics, advertising, and cloud diagnostics services
+    are switched off in this project and are not initialised by the game.</p>
+
+  <h2>Purchases</h2>
+
+  <p>Lampblack sells three level packs (one-time purchases) and three hint-token
+    bundles. <strong>All payments are handled entirely by Apple's App Store or
+    Google Play.</strong> The developer never receives, sees, handles or stores
+    your card number, bank details, billing address, or store account details.
+    The app is told only which product was bought, a transaction identifier, and
+    whether the purchase succeeded.</p>
+
+  <p>Hint tokens are consumables. They are kept on this device, in the app's own
+    storage, and are not part of your store account, so restoring purchases does
+    not return them — spent or unspent. The game says this on the restore screen
+    (<code>RestorePurchasesUI</code>). Level packs are non-consumables and are
+    restorable.</p>
+
+  <p>Apple's and Google's handling of that payment is governed by their own
+    privacy policies, not by this one.</p>
+
+  <h2>Network use</h2>
+
+  <p>The game does not require an internet connection to play, and does not use
+    one for anything except:</p>
+
+  <ol>
+    <li>Apple's or Google's purchase infrastructure, when you buy, restore, or
+      open a store screen. This is performed by the operating system, not by the
+      game.</li>
+    <li>Opening this policy in your browser, if you tap the privacy policy
+      link.</li>
+  </ol>
+
+  <h2>How long it is kept</h2>
+
+  <p>For as long as the app is installed. There is no server copy, so there is
+    nothing to delete anywhere else.</p>
+
+  <p>The gameplay log is capped: it rotates at 4 MB and the game keeps at most
+    two files, so on a long-lived install the oldest entries are eventually
+    discarded automatically.</p>
+
+  <h2>Your controls</h2>
+
+  <p>Inside the game, at <strong class="control">Rules → Data</strong>:</p>
+
+  <ul>
+    <li><strong>Data collection</strong> — a switch. Turning it off stops the
+      gameplay log permanently for this install; it survives restarts. Progress
+      is still saved, because that is your save file, not a measurement.</li>
+    <li><strong>Delete what is stored</strong> — deletes the gameplay log
+      immediately, and with it the random identifier it was written under. A
+      fresh identifier is generated on the spot; to anything recorded afterwards,
+      this is a new install.</li>
+  </ul>
+
+  <p>These are two separate controls on purpose: <strong>turning collection off
+    does not erase what has already been written.</strong> If you want both, use
+    both.</p>
+
+  <p>Uninstalling the app removes everything, including your progress.</p>
+
+  <h2>Your rights</h2>
+
+  <p>Data-protection law (including the GDPR and the CCPA/CPRA) gives you rights
+    to access, correct, port, restrict, object to and erase personal data that an
+    organisation holds about you.
+    <span class="owner">developer or seller name</span> holds no personal data
+    about you, because none is ever transmitted, so there is nothing to produce,
+    correct or erase on request. The controls described above are on your device
+    and act immediately, without asking anyone.</p>
+
+  <p>If you believe that is wrong, write to
+    <span class="owner">contact email</span> and say so. You also have the right
+    to complain to your national data protection authority.</p>
+
+  <p>The game does not sell or share personal information, in any sense those
+    terms carry under the CCPA/CPRA or any other law, because it transmits
+    none.</p>
+
+  <h2>Children</h2>
+
+  <p>Lampblack is not directed at children. It contains no advertising, no chat,
+    no social features, no user-generated content, no accounts, and no links out
+    of the app other than to this policy.</p>
+
+  <p>It does not knowingly collect personal information from anyone, of any age,
+    including children under 13 (COPPA) or under 16 (GDPR Article 8 — the age
+    varies by member state), because it transmits no information at all. If you
+    are a parent or guardian with a question, write to
+    <span class="owner">contact email</span>.</p>
+
+  <h2>Security</h2>
+
+  <p>The information described here is stored in the app's private storage area,
+    which the operating system isolates from other apps. It is not encrypted
+    beyond that, because it contains nothing that identifies a person and never
+    travels over a network.</p>
+
+  <h2>Changes to this policy</h2>
+
+  <p>If a future version of Lampblack ever transmits anything — it does not
+    today, and there is no code in it that could — this policy will be updated
+    and the change described here <strong>before</strong> that version ships, and
+    the effective date above will change. Material changes will also be noted in
+    the app's release notes.</p>
+
+  <h2>Contact</h2>
+
+  <div class="contact-block">
+    <p><span class="owner">contact email</span></p>
+    <p><span class="owner">developer or seller name</span></p>
+    <p><span class="owner">postal address — required for the EU trader declaration</span></p>
+  </div>
+
+  <footer>
+    <p>This page is the privacy policy for the Lampblack mobile game and hosts
+      nothing else. It loads no scripts, no fonts, no images and no third-party
+      resources, and it sets no cookies.</p>
+  </footer>
+
+</main>
+</body>
+</html>

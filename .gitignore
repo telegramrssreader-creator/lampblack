@@ -1,0 +1,60 @@
+# This repository is deliberately three hand-written files and no build step.
+# Nothing here should ever be generated. This list exists to keep local mess and
+# editor droppings out of a repository whose entire published surface is one
+# HTML file — anything committed here is public the moment Pages builds.
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Windows ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Linux ---
+.directory
+.Trash-*
+
+# --- Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+.claude/
+
+# --- Local preview servers / tooling ---
+# `python3 -m http.server` leaves nothing behind, but if a Node-based previewer
+# is ever used, none of its output belongs in the published tree.
+node_modules/
+package-lock.json
+yarn.lock
+.cache/
+.parcel-cache/
+dist/
+build/
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# GitHub Pages runs Jekyll over the repository by default. This site has no
+# Jekyll front matter and needs none, but if a `.jekyll` build ever appears
+# locally it is an artefact, not source.
+
+# --- Secrets and scratch ---
+# Nothing on this site is authenticated and nothing should ever need a secret.
+# If one of these files appears, something has gone wrong.
+.env
+.env.*
+*.pem
+*.key
+scratch/
+tmp/
+*.log
